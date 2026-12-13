@@ -18,15 +18,15 @@
      Put each logo file in the logos folder (SVG or transparent PNG, any colour: the site shows it in white).
      If logo is missing or the file is not found, the brand name is shown as text instead. */
   var CLIENTS = [
-    { name: "Ather Energy", logo: "logos/ather.png", badge: true },
-    { name: "The LaLiT", logo: "logos/lalit.png", badge: true, square: true },
-    { name: "Spice Court", logo: "logos/spice-court.png", badge: true },
-    { name: "Rajasthan International Centre", logo: "logos/ric.png", badge: true },
+    { name: "Ather Energy", logo: "logos/ather.png" },
+    { name: "The LaLiT", logo: "logos/lalit.png" },
+    { name: "Spice Court", logo: "logos/spice-court.png" },
+    { name: "Rajasthan International Centre", logo: "logos/ric.png" },
     { name: "XDC Network", logo: "logos/xdc.png" },
     { name: "UPCX", logo: "logos/upcx.svg" },
-    { name: "BitMEX", logo: "logos/bitmex.png", color: true },
-    { name: "Integra", logo: "logos/integra.png", color: true },
-    { name: "ZEE The Perfect Fit", logo: "logos/zee.png", badge: true, square: true }
+    { name: "BitMEX", logo: "logos/bitmex.png" },
+    { name: "Integra", logo: "logos/integra.png" },
+    { name: "ZEE The Perfect Fit", logo: "logos/zee.png" }
   ];
 
   /* Projects shown in the Work gallery. Replace the "soon" cards with real work:
