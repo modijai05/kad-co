@@ -9,6 +9,7 @@ window.KAD_PROJECTS = [
       desc: "An Instagram ad for the electric scooter maker. I built the structure and pacing: where the hook lands, how long each shot holds, and where the cut falls on the beat." },
     { featured: true, title: "UPCX", type: "Video editing \u00b7 Event film", ratio: "16:9", r: 16 / 9, video: "videos/upcx.mp4", poster: "posters/upcx.jpg" },
     { title: "Integra", type: "Video editing \u00b7 Event film", ratio: "16:9", r: 16 / 9, video: "videos/integra.mp4", poster: "posters/integra.jpg" },
+    { title: "XDC Network", type: "Video editing \u00b7 Web3 panel event film", ratio: "16:9", r: 16 / 9, video: "videos/xdc.mp4", poster: "posters/xdc.jpg" },
     { featured: true, title: "RAMA Rajasthan", type: "Video editing \u00b7 Launch promo film", ratio: "16:9", r: 16 / 9, drive: "1oNGDCuYVXXFbMTFCj_fnGpKMOjPFfXQW" },
     { title: "The LaLiT", type: "Video editing \u00b7 Founder's Day film", ratio: "16:9", r: 16 / 9, drive: "1-8lFlbzuVPem1PqGKCSL9HjaeYGNTfJi", poster: "posters/lalit.jpg" },
     { title: "Spice Court", type: "Video editing \u00b7 Drinks reel", ratio: "9:16", r: 9 / 16, drive: "13t1dj6wBklDhLQk8Xdg6h2I0pQiwk3BA", poster: "posters/spice-court-drink.jpg" },
