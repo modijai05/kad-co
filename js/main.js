@@ -4,7 +4,7 @@
 
   /* ============ Settings: edit these before launch ============ */
   var SETTINGS = {
-    whatsapp: "91XXXXXXXXXX",          // digits only, with country code, e.g. 919812345678
+    whatsapp: "919079394200",          // digits only, with country code, e.g. 919812345678
     email: "hello@kadandco.in",
     booking: "",                        // optional: a Calendly / Cal.com link; shows a "Book a call" button
     linkedin: "https://www.linkedin.com/in/devyanshu-khattar-205623221/",                       // your LinkedIn profile URL; shows LinkedIn links in the contact area and footer

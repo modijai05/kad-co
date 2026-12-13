@@ -8,9 +8,9 @@ window.KAD_PROJECTS = [
     { featured: true, title: "Ather Energy", type: "Video editing \u00b7 Instagram ad", year: "2026", ratio: "9:16", r: 9 / 16, video: "videos/ather-energy.mp4",
       desc: "An Instagram ad for the electric scooter maker. I built the structure and pacing: where the hook lands, how long each shot holds, and where the cut falls on the beat." },
     { featured: true, title: "RAMA Rajasthan", type: "Video editing \u00b7 Launch promo film", ratio: "16:9", r: 16 / 9, drive: "1oNGDCuYVXXFbMTFCj_fnGpKMOjPFfXQW" },
-    { title: "The LaLiT", type: "Video editing \u00b7 Founder's Day film", ratio: "16:9", r: 16 / 9, drive: "1-8lFlbzuVPem1PqGKCSL9HjaeYGNTfJi", thumb: false, logo: "logos/lalit.png" },
-    { title: "Spice Court", type: "Video editing \u00b7 Drinks reel", ratio: "9:16", r: 9 / 16, drive: "13t1dj6wBklDhLQk8Xdg6h2I0pQiwk3BA", thumb: false, logo: "logos/spice-court.png" },
-    { title: "Spice Court", type: "Video editing \u00b7 Outdoor dining film", ratio: "9:16", r: 9 / 16, drive: "1TKTkRYbjBfsEdDyY7UpgJc2NRR6O2xbl", thumb: false, logo: "logos/spice-court.png" },
+    { title: "The LaLiT", type: "Video editing \u00b7 Founder's Day film", ratio: "16:9", r: 16 / 9, drive: "1-8lFlbzuVPem1PqGKCSL9HjaeYGNTfJi", poster: "posters/lalit.jpg" },
+    { title: "Spice Court", type: "Video editing \u00b7 Drinks reel", ratio: "9:16", r: 9 / 16, drive: "13t1dj6wBklDhLQk8Xdg6h2I0pQiwk3BA", poster: "posters/spice-court-drink.jpg" },
+    { title: "Spice Court", type: "Video editing \u00b7 Outdoor dining film", ratio: "9:16", r: 9 / 16, drive: "1TKTkRYbjBfsEdDyY7UpgJc2NRR6O2xbl", poster: "posters/spice-court-outdoor.jpg" },
     { featured: true, title: "Chaisa", type: "Video editing \u00b7 Brand film", ratio: "16:9", r: 16 / 9, drive: "1SBKH5Yk1opbGBVutzHl-xq4asEC3Tnkc" },
     { title: "Chaisa", type: "Video editing \u00b7 Brand film, part 2", ratio: "16:9", r: 16 / 9, drive: "1lfjnfQxiS7JAzWsUlxpdUEIBh7JxxMpK" }
   ];
