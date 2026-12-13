@@ -24,9 +24,7 @@
     { name: "Rajasthan International Centre", logo: "logos/ric.png", badge: true },
     { name: "XDC Network", logo: "logos/xdc.png" },
     { name: "UPCX", logo: "logos/upcx.svg" },
-    { name: "BitMEX", logo: "logos/bitmex.png", color: true },
-    { name: "Integra" },
-    { name: "Station X" }
+    { name: "BitMEX", logo: "logos/bitmex.png", color: true }
   ];
 
   /* Projects shown in the Work gallery. Replace the "soon" cards with real work:
