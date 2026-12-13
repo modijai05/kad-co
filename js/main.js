@@ -19,7 +19,7 @@
      If logo is missing or the file is not found, the brand name is shown as text instead. */
   var CLIENTS = [
     { name: "Ather Energy", logo: "logos/ather.png", badge: true },
-    { name: "The LaLiT" },
+    { name: "The LaLiT", logo: "logos/lalit.png", badge: true, square: true },
     { name: "Spice Court", logo: "logos/spice-court.png", badge: true },
     { name: "Rajasthan International Centre", logo: "logos/ric.png", badge: true },
     { name: "XDC Network", logo: "logos/xdc.png" },
@@ -69,6 +69,7 @@
         img.addEventListener("load", pace, { once: true });
         if (c.badge) li.classList.add("is-badge");
         if (c.color) li.classList.add("is-color");
+        if (c.square) li.classList.add("is-square");
            li.appendChild(img);
       } else { asText(); }
       track.appendChild(li);
@@ -197,11 +198,11 @@
     var f = total % 25, s = Math.floor(total / 25) % 60, m = Math.floor(total / 1500) % 60, h = Math.floor(total / 90000);
     return p2(h) + ":" + p2(m) + ":" + p2(s) + ":" + p2(f);
   }
-  var heroTc = $("#heroTc"), reelTc = $("#reelTc"), t0 = performance.now(), lastFrame = -1, tcRunning = false, tcSeen = new Map();
+  var heroTc = $("#heroTc"), t0 = performance.now(), lastFrame = -1, tcRunning = false, tcSeen = new Map();
   function tcLoop(now) {
     if (!tcRunning) return;
     var f = Math.floor((now - t0) / 40);
-    if (f !== lastFrame) { lastFrame = f; var s = tc(f / 25); heroTc.textContent = s; reelTc.textContent = s; }
+    if (f !== lastFrame) { lastFrame = f; var s = tc(f / 25); heroTc.textContent = s; }
     requestAnimationFrame(tcLoop);
   }
   if (!reduced && "IntersectionObserver" in window) {
@@ -210,7 +211,7 @@
       var any = false; tcSeen.forEach(function (v) { if (v) any = true; });
       if (any && !tcRunning) { tcRunning = true; requestAnimationFrame(tcLoop); } else if (!any) { tcRunning = false; }
     });
-    tio.observe($("#top")); tio.observe($("#reelScene"));
+    tio.observe($("#top"));
   }
 
   /* ============ Split headings (word mask rise) ============ */
@@ -263,7 +264,6 @@
 
   /* ============ Scroll engine: one rAF handler for every scroll-linked effect ============ */
   var nav = $("#nav"), navTc = $("#navTc"), sticky = $("#waSticky");
-  var reelScene = $("#reelScene"), expandFrame = $("#expandFrame");
   var processScene = $("#process"), pSteps = $$(".pk-step"), pFill = $("#pfill"), pCount = $("#pcount"), pIdx = -1;
   var parallaxEls = $$("[data-parallax]");
   var ticking = false;
@@ -282,16 +282,6 @@
 
     updateStatement(vh);
     if (reduced) return;
-
-    // Showreel: inset frame grows to full bleed
-    var r = reelScene.getBoundingClientRect(), H = reelScene.offsetHeight;
-    var p = clamp((vh * 0.55 - r.top) / (vh * 0.55 + (H - vh) * 0.5), 0, 1), e = easeOut(p);
-    var cx0 = vw < 760 ? 7 : 20, cy0 = vw < 760 ? 24 : 18;
-    expandFrame.style.setProperty("--cx", (cx0 * (1 - e)).toFixed(2) + "%");
-    expandFrame.style.setProperty("--cy", (cy0 * (1 - e)).toFixed(2) + "%");
-    expandFrame.style.setProperty("--cr", (18 * (1 - e)).toFixed(1) + "px");
-    expandFrame.style.setProperty("--sc", (1.18 - 0.18 * e).toFixed(3));
-    expandFrame.style.setProperty("--co", clamp((p - 0.62) / 0.22, 0, 1).toFixed(3));
 
     // Parallax drift (desktop only)
     if (vw > 1024) {
@@ -460,6 +450,19 @@
       b.addEventListener("pointerleave", function () { b.style.transform = ""; });
     });
   }
+
+  /* ============ Hero reel: latest work playing on arrival ============ */
+  (function () {
+    var btn = $("#heroReel"), v = $("#heroReelVideo");
+    var p = (window.KAD_PROJECTS || []).filter(function (x) { return x.video; })[0];
+    if (!btn || !p) { if (btn) btn.remove(); return; }
+    $(".hero-reel-title", btn).textContent = p.title + " \u00b7 " + p.type.split(" \u00b7 ").pop();
+    btn.setAttribute("aria-label", "Watch " + p.title);
+    v.addEventListener("loadeddata", function () { btn.classList.add("has-video"); if (!reduced) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }, { once: true });
+    v.src = p.video;
+    if (reduced) v.removeAttribute("autoplay");
+    btn.addEventListener("click", function () { openViewer(p.video, p.title, p.r); });
+  })();
 
   /* ============ Viewer (native dialog) ============ */
   var viewer = $("#viewer"), viewerVideo = $("#viewerVideo"), viewerFrame = $("#viewerFrame"), lastFocus = null;

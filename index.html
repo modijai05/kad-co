@@ -61,9 +61,12 @@
       </h1>
 
       <div class="hero-row">
-        <p class="lede fade-up" style="--d:250">KAD &amp; Co. is a creative studio led by Devyanshu. Social media management, video editing, motion graphics and graphics for brands, wherever they are.</p>
+        <div class="hero-copy">
+          <p class="lede fade-up" style="--d:250">KAD &amp; Co. is a creative studio led by Devyanshu. Social media management, video editing, motion graphics and graphics for brands, wherever they are.</p>
+          <p class="hero-trust label fade-up" style="--d:320"><span>Trusted by</span> Ather Energy &middot; The LaLiT &middot; XDC Network &middot; BitMEX &middot; Spice Court</p>
+        </div>
         <div class="hero-cta fade-up" style="--d:380">
-          <a class="btn" href="#work" data-cursor>View work</a>
+          <a class="btn" href="gallery.html" data-cursor>View all work</a>
           <a class="btn btn-primary magnet" href="#contact" data-cursor>Start a project
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -71,37 +74,17 @@
       </div>
     </div>
 
+    <button class="hero-reel fade-up" id="heroReel" type="button" style="--d:500" aria-label="Watch the Ather Energy ad">
+      <video id="heroReelVideo" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <span class="corner l"><i class="rec" aria-hidden="true"></i>Now playing</span>
+      <span class="hero-reel-cap"><span class="label label-accent">Latest work</span><span class="hero-reel-title">Ather Energy &middot; Instagram ad</span></span>
+      <span class="pplay" aria-hidden="true"></span>
+    </button>
+
     <div class="hud fade-up" style="--d:600" aria-hidden="true">
       <span class="label scroll-cue"><i></i>Scroll</span>
       <span class="label hud-tc" id="heroTc">00:00:00:00</span>
     </div>
-  </div>
-</section>
-
-<!-- ============ SHOWREEL: expands to full screen on scroll ============ -->
-<section class="expand" id="reelScene" aria-label="Showreel">
-  <div class="expand-pin">
-    <div class="expand-frame" id="expandFrame">
-      <div class="expand-inner" id="expandInner">
-        <div class="slate"><div><span class="slate-title">KAD &amp; Co.</span><span class="label slate-sub">Showreel</span></div></div>
-      </div>
-      <span class="corner l"><i class="rec" aria-hidden="true"></i>Rec</span>
-      <span class="corner r">25 fps &middot; 4K</span>
-      <div class="expand-copy" id="expandCopy">
-        <span class="label label-accent">Showreel</span>
-        <p>Every frame earns its place.</p>
-      </div>
-      <div class="burn"><span>Featured client: Ather Energy</span><span id="reelTc">00:00:00:00</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STATEMENT ============ -->
-<section class="statement" aria-label="Approach">
-  <div class="wrap narrow">
-    <span class="label label-accent">Approach</span>
-    <p class="statement-text" id="statement">Good creative work feels effortless. One clear idea, then every post, edit and frame pulling the same way. That is the work.</p>
-    <p class="sign label reveal">Devyanshu, KAD &amp; Co.</p>
   </div>
 </section>
 
@@ -134,6 +117,15 @@
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement" aria-label="Approach">
+  <div class="wrap narrow">
+    <span class="label label-accent">Approach</span>
+    <p class="statement-text" id="statement">Good creative work feels effortless. One clear idea, then every post, edit and frame pulling the same way. That is the work.</p>
+    <p class="sign label reveal">Devyanshu, KAD &amp; Co.</p>
   </div>
 </section>
 

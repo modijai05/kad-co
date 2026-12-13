@@ -435,3 +435,34 @@ main { position: relative; z-index: 1; }
 .gmeta p.label { margin-top: 6px; }
 @media (max-width: 960px) { .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px; } }
 @media (max-width: 560px) { .gal-grid { grid-template-columns: 1fr; } .gal-filters { margin-top: -16px; } }
+
+/* ---------- Hero reel: latest work playing on arrival ---------- */
+.hero-copy { grid-column: 1 / span 6; display: grid; gap: 22px; }
+.hero-trust { color: var(--text-tertiary); line-height: 1.8; }
+.hero-trust span { color: var(--accent); margin-right: 8px; }
+.hero-reel { position: absolute; z-index: 3; right: var(--gutter); top: 50%; height: min(64vh, 600px); aspect-ratio: 9 / 16; transform: translateY(-46%); padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--border-hover); background: var(--surface); box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .9), 0 0 0 8px rgba(var(--text-rgb), .03); cursor: pointer; color: var(--text); font: inherit; text-align: left; isolation: isolate; }
+.hero-reel.fade-up { transform: translateY(-40%); animation-name: reelIn; }
+@keyframes reelIn { to { opacity: 1; transform: translateY(-46%); } }
+.hero-reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease, transform 1.2s var(--ease); z-index: 0; }
+.hero-reel.has-video video { opacity: 1; }
+.hero-reel:hover video { transform: scale(1.04); }
+.hero-reel::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, .75), transparent 38%), linear-gradient(to bottom, rgba(0, 0, 0, .45), transparent 22%); }
+.hero-reel .corner { z-index: 2; }
+.hero-reel-cap { position: absolute; z-index: 2; left: 18px; right: 84px; bottom: 18px; display: grid; gap: 6px; }
+.hero-reel-title { font: 400 22px/1.15 var(--font-display); color: var(--text); }
+.hero-reel .pplay { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+.hero-reel .pplay::after { left: 20px; top: 16px; }
+.hero-reel:hover .pplay { transform: scale(1.08); background: rgba(10, 10, 11, .75); }
+.hero-reel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (min-width: 1025px) {
+  .hero-bottom { max-width: calc(100% - min(36vh, 340px) - 56px); }
+  .hero-title { font-size: clamp(56px, 8.4vw, 150px); }
+  .hero-row { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+  .hero-cta { justify-content: flex-start; }
+}
+@media (max-width: 1024px) {
+  .hero-reel { position: relative; right: auto; top: auto; transform: none; height: auto; width: min(62vw, 300px); margin: 36px 0 8px; }
+  .hero-reel.fade-up { transform: translateY(16px); animation-name: fadeUp; }
+  .hero-copy { grid-column: 1 / -1; }
+}
+.ctrack li.is-badge.is-square img { border-radius: 14px; }
