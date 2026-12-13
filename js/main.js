@@ -97,7 +97,7 @@
   PROJECTS.forEach(function (p, i) {
     var art = document.createElement("article");
     art.className = "pcard reveal" + (p.soon ? " soon" : "");
-    art.style.setProperty("--r", p.r.toFixed(4));
+    art.style.setProperty("--r", (4 / 5).toFixed(4)); /* every card the same shape; the viewer shows the real one */
     art.innerHTML =
       '<figure class="frame tilt pframe">' +
         '<div class="slate"><div><span class="slate-title"></span><span class="label slate-sub"></span></div></div>' +
@@ -142,7 +142,9 @@
       var load = function () {
         if (loaded) return; loaded = true;
         vid.addEventListener("loadeddata", function () { frame.classList.add("has-video"); var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }, { once: true });
+        vid.preload = "auto";
         vid.src = p.video;
+        vid.load();
       };
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { ob.disconnect(); load(); } }, { rootMargin: "300px" }).observe(art);
