@@ -25,7 +25,8 @@
     { name: "XDC Network", logo: "logos/xdc.png" },
     { name: "UPCX", logo: "logos/upcx.svg" },
     { name: "BitMEX", logo: "logos/bitmex.png", color: true },
-    { name: "Integra", logo: "logos/integra.png", color: true }
+    { name: "Integra", logo: "logos/integra.png", color: true },
+    { name: "ZEE The Perfect Fit", logo: "logos/zee.png", badge: true, square: true }
   ];
 
   /* Projects shown in the Work gallery. Replace the "soon" cards with real work:
@@ -136,6 +137,7 @@
       frame.addEventListener("click", open);
       frame.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       vid.setAttribute("aria-label", p.title + " preview");
+      if (p.poster) { vid.poster = p.poster; frame.classList.add("has-video"); }
       var loaded = false;
       var load = function () {
         if (loaded) return; loaded = true;

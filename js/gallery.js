@@ -37,6 +37,7 @@
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
       v.setAttribute("aria-hidden", "true");
       v.addEventListener("loadeddata", function () { btn.classList.add("has-video"); });
+      if (p.poster) { v.poster = p.poster; btn.classList.add("has-video"); }
       v.src = p.video + "#t=0.5";
       btn.insertBefore(v, $(".pplay", btn));
       btn.addEventListener("mouseenter", function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
