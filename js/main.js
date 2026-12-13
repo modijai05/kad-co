@@ -460,6 +460,30 @@
     });
   }
 
+  /* ============ Film: full-bleed cinematic feature ============ */
+  (function () {
+    var sec = $("#film"); if (!sec) return;
+    var all = window.KAD_PROJECTS || [];
+    var p = all.filter(function (x) { return x.video && x.r > 1 && x.featured; })[0] || all.filter(function (x) { return x.video && x.r > 1; })[0];
+    if (!p) { sec.remove(); return; }
+    var v = $("#filmVideo"), tcEl = $("#filmTc"), running = false, t0 = 0;
+    $("#filmName").textContent = p.title;
+    if (p.poster) v.poster = p.poster;
+    $("#filmPlay").addEventListener("click", function () { openViewer(p.video, p.title, p.r); });
+    var pad = function (n) { return String(Math.floor(n)).padStart(2, "0"); };
+    function tick() { if (!running) return; var s = (performance.now() - t0) / 1000; tcEl.textContent = pad(s / 3600) + ":" + pad(s / 60 % 60) + ":" + pad(s % 60) + ":" + pad(s * 25 % 25); requestAnimationFrame(tick); }
+    function on() {
+      sec.classList.add("in");
+      if (!v.src) { v.preload = "auto"; v.src = p.video; }
+      if (!reduced) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (!running) { running = true; t0 = t0 || performance.now(); requestAnimationFrame(tick); }
+    }
+    function off() { v.pause(); running = false; }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { en[0].isIntersecting ? on() : off(); }, { threshold: 0.35 }).observe(sec);
+    } else { on(); }
+  })();
+
   /* ============ Hero reel: latest work playing on arrival ============ */
   (function () {
     var btn = $("#heroReel"), v = $("#heroReelVideo");
