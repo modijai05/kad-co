@@ -5,75 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gallery | KAD &amp; Co.</title>
 <meta name="description" content="Every film, ad and reel from KAD &amp; Co., the creative studio led by Devyanshu.">
-<meta property="og:title" content="KAD &amp; Co. | Social media, video, motion and design">
-<meta property="og:description" content="Social media management, video editing, motion graphics and graphics, from a creative studio led by Devyanshu.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="Gallery | KAD &amp; Co.">
+<meta property="og:image" content="posters/upcx.jpg">
+<meta name="theme-color" content="#050506">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D4B26A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cinema.css">
 </head>
-<body class="gallery-page">
-<div class="backdrop" aria-hidden="true"><div class="aurora"><i></i><i></i></div></div>
-
-<header class="nav scrolled" id="nav">
-  <div class="wrap nav-inner">
-    <a class="logo" href="index.html" aria-label="KAD &amp; Co., home">KAD &amp; Co.<i aria-hidden="true"></i></a>
-    <nav class="nav-links" aria-label="Main">
-      <a class="link" href="index.html#work">Work</a>
-      <a class="link" href="gallery.html" aria-current="page">Gallery</a>
-      <a class="link" href="index.html#services">Services</a>
-      <a class="btn btn-primary btn-sm" href="index.html#contact">Get in touch</a>
-    </nav>
-  </div>
-</header>
-
+<body>
+<header class="top"><a class="brand" href="index.html">KAD &amp; Co.</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="gallery.html" aria-current="page">Gallery</a><a href="index.html#services">Services</a><a href="index.html#contact">Contact</a></nav></header>
 <main>
-<section class="section gal-page" aria-labelledby="gal-title">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="lead">
-        <span class="label label-accent">Gallery</span>
-        <h1 class="section-title" id="gal-title">All work</h1>
-      </div>
-      <p class="side">Ads, brand films and reels for brands across India. Click any card to watch.</p>
-    </div>
-    <div class="gal-filters" id="galFilters" role="group" aria-label="Filter by brand"></div>
-    <ul class="gal-grid" id="galGrid"></ul>
-    <div class="end-note">
-      <p>Have a brand that deserves more attention?</p>
-      <a class="btn btn-primary" href="index.html#contact">Start a project
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
+<section class="g-hero" aria-labelledby="g-title">
+  <p class="credit">KAD &amp; Co. presents</p>
+  <h1 id="g-title">The full <em>programme.</em></h1>
+  <p class="mono gold">Ads &middot; Films &middot; Events &middot; Reels &middot; Motion</p>
+</section>
+<div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
+<section class="reels" id="reels" aria-label="All work"></section>
+
+<section class="end" aria-labelledby="g-contact">
+  <div>
+    <span class="mono gold">Coming soon to your feed</span>
+    <h2 class="rv" id="g-contact">Your brand, <em>next.</em></h2>
+    <div class="btns rv"><a class="btn p" data-wa href="#" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" data-mail href="#">hello@kadandco.in</a><a class="btn" href="index.html">Home</a></div>
   </div>
+  <p class="fin credit">Fin. &nbsp;&middot;&nbsp; KAD &amp; Co., India &copy; 2026</p>
 </section>
 </main>
+<a class="sticky-wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-inner">
-      <span>KAD &amp; Co., India &middot; &copy; 2026</span>
-      <nav aria-label="Pages">
-        <a class="link" href="index.html">Home</a>
-        <a class="link" href="index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </div>
-  <p class="bigmark" aria-hidden="true">KAD &amp; Co.</p>
-</footer>
-
-<dialog class="viewer" id="viewer" aria-label="Video viewer">
-  <button class="viewer-close" id="viewerClose" type="button">Close</button>
-  <div class="frame"><video id="viewerVideo" controls playsinline></video><iframe id="viewerFrame" allow="autoplay; fullscreen" allowfullscreen hidden></iframe></div>
-</dialog>
-
-<script src="js/projects.js" defer></script>
-<script src="js/gallery.js" defer></script>
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  KC.chrome();
+  var grid=$("#reels"),filters=$("#filters");
+  KC.projects.forEach(function(p,i){var a=KC.scene(p,i);a.dataset.kind=KC.kind(p);grid.appendChild(a)});
+  var kinds=["All"];KC.projects.forEach(function(p){var k=KC.kind(p);if(kinds.indexOf(k)<0)kinds.push(k)});
+  kinds.forEach(function(k,i){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=k;b.setAttribute("aria-pressed",i===0?"true":"false");
+    b.addEventListener("click",function(){
+      Array.prototype.forEach.call(filters.children,function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+      Array.prototype.forEach.call(grid.children,function(s){s.hidden=!(k==="All"||s.dataset.kind===k)});
+    });
+    filters.appendChild(b);
+  });
+  KC.reveal(".rv");
+})();
+</script>
 </body>
 </html>

@@ -1,14 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concept 2: Cinematic | KAD &amp; Co.</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D4B26A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
 :root{--bg:#050506;--ink:#F4F2EE;--mute:#8F8D87;--line:rgba(244,242,238,.12);--gold:#D4B26A;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--g:clamp(20px,4vw,56px);--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--mute);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -79,71 +68,47 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{l
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}.rv.in{opacity:1;transform:none}
 @media(max-width:860px){.dept{grid-template-columns:1fr 1fr}.scene .frame{aspect-ratio:16/10}.scene .play span{display:none}.top nav{gap:14px}.scene .cap{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.open video{animation:none}.rv{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<header class="top"><a class="brand" href="#">KAD &amp; Co.</a><nav><a href="#work">Work</a><a href="gallery.html">Gallery</a><a href="#contact">Contact</a></nav></header>
-<main>
-<section class="open" id="open">
-  <video id="bg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-  <div class="shade"></div>
-  <div class="titles"><div>
-    <p class="credit pre">A KAD &amp; Co. Production</p>
-    <h1>Content that <em>gets watched.</em></h1>
-    <p class="mono sub gold">Social media &middot; Video &middot; Motion &middot; Design</p>
-  </div></div>
-  <div class="hud mono"><span><i class="rec"></i>Now showing: <span id="nowT"></span></span><span id="tc">00:00:00:00</span></div>
-</section>
 
-<section class="credits">
-  <span class="mono gold role">In association with</span>
-  <ul class="names rv" id="clients"></ul>
-</section>
+/* ---------- Site additions ---------- */
+.top{transition:background .4s ease,padding .4s ease}
+.top.solid{background:rgba(5,5,6,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:14px;padding-bottom:14px}
+.top nav a[aria-current="page"]{color:var(--gold);opacity:1}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:100;background:var(--ink);color:#000;padding:8px 14px;border-radius:999px}
+.sec-head{text-align:center;padding:clamp(80px,10vw,140px) var(--g) clamp(40px,5vw,64px)}
+.sec-head h2{font:400 clamp(44px,6vw,96px)/.95 var(--serif);color:var(--ink);letter-spacing:-.02em;margin-top:14px}
+.sec-head h2 em{color:var(--gold)}
+.more{text-align:center;padding:0 var(--g) clamp(60px,8vw,100px)}
 
-<section class="scenes" id="work"></section>
+/* Production schedule (process) */
+.schedule{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 var(--g)}
+.schedule li{padding:40px 28px 44px;border-left:1px solid var(--line);position:relative}
+.schedule li:first-child{border-left:0}
+.schedule .day{font:400 clamp(56px,6vw,96px)/.9 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(212,178,106,.8);display:block;margin:14px 0 18px}
+.schedule h3{font:400 28px/1.1 var(--serif);color:var(--ink);margin-bottom:10px}
 
-<section class="credits">
-  <span class="mono gold role">Director&rsquo;s note</span>
-  <p class="line rv">Good creative work feels <em>effortless.</em> One clear idea, then every post, edit and frame pulling the same way.</p>
-  <p class="credit rv" style="margin-top:30px">Devyanshu</p>
-</section>
+/* Contact extras */
+.copy{position:relative;display:inline-flex}
+.tip{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#0A0A0B;background:var(--gold);padding:6px 10px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+.copy.done .tip{opacity:1}
+button.btn{cursor:pointer;background:transparent}
+.sticky-wa{position:fixed;right:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px;border-radius:999px;background:var(--gold);color:#0A0A0B;font:500 14px/1 var(--sans);box-shadow:0 14px 40px -10px rgba(0,0,0,.8);transform:translateY(160%);transition:transform .4s var(--ease)}
+.sticky-wa.show{transform:none}
 
-<section class="dept">
-  <div class="rv"><span class="mono gold">Dept. 01</span><h3>Social media</h3><p>Planning, publishing and reporting across every channel.</p></div>
-  <div class="rv"><span class="mono gold">Dept. 02</span><h3>Video editing</h3><p>Ads, Reels and brand films paced to hold attention.</p></div>
-  <div class="rv"><span class="mono gold">Dept. 03</span><h3>Motion graphics</h3><p>Titles, explainers and logo animation.</p></div>
-  <div class="rv"><span class="mono gold">Dept. 04</span><h3>Graphics</h3><p>Posts, carousels and ad creatives, on brand.</p></div>
-</section>
-
-<section class="end" id="contact">
-  <div>
-    <span class="mono gold">Coming soon to your feed</span>
-    <h2 class="rv">Your brand, <em>next.</em></h2>
-    <div class="btns rv"><a class="btn p" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="mail" href="#">hello@kadandco.in</a><a class="btn" href="gallery.html">All work</a></div>
-  </div>
-  <p class="fin credit">Fin. &nbsp;&middot;&nbsp; KAD &amp; Co. &copy; 2026 &nbsp;&middot;&nbsp; Concept 2: Cinematic</p>
-</section>
-</main>
-<script src="js/projects.js"></script>
-<script src="js/concept.js"></script>
-<script>
-(function(){
-  var $=function(s){return document.querySelector(s)};
-  $("#wa").href=KC.whatsapp;$("#mail").href="mailto:"+KC.email;
-  var wide=KC.projects.filter(function(p){return p.video&&p.r>1})[0];
-  $("#bg").src=wide.video;$("#nowT").textContent=wide.title;
-  $("#bg").poster=KC.poster(wide);
-  setTimeout(function(){$("#open").classList.add("wide")},2600);
-  KC.clients.forEach(function(c){var li=document.createElement("li");li.innerHTML='<img alt="'+KC.esc(c.name)+'" src="'+c.logo+'">';$("#clients").appendChild(li)});
-  KC.showcase.forEach(function(p,i){
-    var a=document.createElement("a");a.className="scene rv";a.href="#";
-    a.innerHTML='<div class="frame"><div class="slate">'+KC.esc(p.title)+'</div><img alt="" loading="lazy"><div class="tc mono"><span class="gold">Scene '+String(i+1).padStart(2,"0")+'</span><span>'+KC.esc(p.ratio||"")+'</span></div><div class="lower"><h3>'+KC.esc(p.title)+'</h3><span class="play mono"><i></i><span>Play film</span></span></div></div><div class="cap"><span class="mono gold">'+KC.esc(p.type)+'</span>'+(p.desc?'<p>'+KC.esc(p.desc)+'</p>':'')+'</div>';
-    var img=a.querySelector("img");img.onerror=function(){img.remove()};img.src=KC.poster(p,1800);
-    KC.bind(a,p);$("#work").appendChild(a);
-  });
-  var t0=performance.now();(function tc(){var s=(performance.now()-t0)/1000,f=Math.floor(s*25)%25,p=function(n){return String(Math.floor(n)).padStart(2,"0")};$("#tc").textContent=p(s/3600)+":"+p(s/60%60)+":"+p(s%60)+":"+p(f);requestAnimationFrame(tc)})();
-  KC.reveal(".rv");
-})();
-</script>
-</body>
-</html>
+/* Gallery page */
+.g-hero{padding:150px var(--g) 30px;text-align:center}
+.g-hero h1{font:400 clamp(60px,10vw,170px)/.9 var(--serif);color:var(--ink);letter-spacing:-.02em;margin:18px 0 16px}
+.g-hero h1 em{color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px var(--g) 50px}
+.chip{height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(244,242,238,.25);background:transparent;color:var(--mute);font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0A0A0B}
+.reels{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,56px) clamp(16px,2vw,28px);padding:0 var(--g)}
+.reels .scene{margin:0}
+.reels .scene .frame{aspect-ratio:16/9}
+.reels .scene h3{font-size:clamp(32px,3.6vw,60px)}
+.reels .scene .cap{padding:14px 0 0;flex-direction:column;gap:8px}
+.reels .scene[hidden]{display:none}
+@media(max-width:860px){.schedule{grid-template-columns:1fr 1fr}.schedule li:nth-child(3){border-left:0}.schedule li{border-top:1px solid var(--line)}.reels{grid-template-columns:1fr}}
+@media(max-width:520px){.schedule{grid-template-columns:1fr}.schedule li{border-left:0}}
+.top .brand{white-space:nowrap}
+@media(max-width:640px){.top nav a[href$="#services"],.top nav a[href$="#process"]{display:none}.top nav{gap:16px}}

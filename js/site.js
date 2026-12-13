@@ -1,4 +1,4 @@
-/* Shared helpers for the design-concept preview pages (concept-1/2/3.html). */
+/* KAD & Co. site helpers, shared by index.html and gallery.html. */
 (function () {
   "use strict";
   var P = window.KAD_PROJECTS || [];
@@ -53,6 +53,30 @@
   };
   KC.bind = function (el, p) {
     el.addEventListener("click", function (e) { e.preventDefault(); KC.open(p); });
+  };
+  /* A cinematic "scene" card for a project */
+  KC.scene = function (p, i) {
+    var a = document.createElement("a"); a.className = "scene rv"; a.href = "#"; a.dataset.brand = p.title;
+    a.setAttribute("aria-label", "Play " + p.title + ", " + KC.short(p));
+    a.innerHTML = '<div class="frame"><div class="slate">' + KC.esc(p.title) + '</div><img alt="" loading="lazy">' +
+      '<div class="tc mono"><span class="gold">Scene ' + String(i + 1).padStart(2, "0") + '</span><span>' + KC.esc(p.ratio || "") + '</span></div>' +
+      '<div class="lower"><h3>' + KC.esc(p.title) + '</h3><span class="play mono"><i></i><span>Play film</span></span></div></div>' +
+      '<div class="cap"><span class="mono gold">' + KC.esc(p.type) + '</span>' + (p.desc ? '<p>' + KC.esc(p.desc) + '</p>' : '') + '</div>';
+    var img = a.querySelector("img"); img.onerror = function () { img.remove(); }; img.src = KC.poster(p, 1800);
+    KC.bind(a, p);
+    return a;
+  };
+  KC.chrome = function () {
+    var top = document.querySelector(".top"), wa = document.querySelector(".sticky-wa");
+    document.querySelectorAll("[data-wa]").forEach(function (el) { el.href = KC.whatsapp; });
+    document.querySelectorAll("[data-mail]").forEach(function (el) { el.href = "mailto:" + KC.email + "?subject=" + encodeURIComponent("KAD & Co. project"); });
+    var onScroll = function () { var y = window.scrollY; if (top) top.classList.toggle("solid", y > 40); if (wa) wa.classList.toggle("show", y > 600); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    var cp = document.querySelector("[data-copy]");
+    if (cp) cp.addEventListener("click", function () {
+      var done = function () { cp.parentNode.classList.add("done"); setTimeout(function () { cp.parentNode.classList.remove("done"); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(KC.email).then(done, done); else done();
+    });
   };
   /* Simple reveal on scroll */
   KC.reveal = function (sel) {
