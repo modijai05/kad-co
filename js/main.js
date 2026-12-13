@@ -113,8 +113,14 @@
       var img = document.createElement("img");
       img.className = "pposter"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
       img.addEventListener("load", function () { frame.classList.add("has-video"); });
-      img.src = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(p.drive) + "&sz=w1200";
-      frame.insertBefore(img, $(".glare", frame));
+      if (p.poster || p.thumb !== false) {
+        img.src = p.poster || "https://drive.google.com/thumbnail?id=" + encodeURIComponent(p.drive) + "&sz=w1200";
+        frame.insertBefore(img, $(".glare", frame));
+      } else if (p.logo) {
+        var lg = document.createElement("img"); lg.className = "slate-logo"; lg.alt = ""; lg.src = p.logo;
+        var sl = $(".slate > div", frame); sl.insertBefore(lg, sl.firstChild);
+        frame.classList.add("branded");
+      }
       var play = document.createElement("span"); play.className = "pplay"; play.setAttribute("aria-hidden", "true");
       frame.appendChild(play);
       frame.setAttribute("role", "button"); frame.setAttribute("tabindex", "0"); frame.setAttribute("data-cursor", "Play");

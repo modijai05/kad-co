@@ -21,6 +21,11 @@
     var btn = $(".gframe", li);
     btn.setAttribute("aria-label", "Watch " + p.title + ", " + p.type.split(" · ").pop());
     $(".slate-title", li).textContent = p.title;
+    if (p.logo && !p.poster && p.thumb === false) {
+      var lg = document.createElement("img"); lg.className = "slate-logo"; lg.alt = ""; lg.src = p.logo;
+      var sl = $(".slate > span", li); sl.insertBefore(lg, sl.firstChild);
+      btn.classList.add("branded");
+    }
     $(".slate-sub", li).textContent = p.type.split(" · ").pop();
     $(".corner.r", li).textContent = p.ratio || "";
     $(".gmeta .label-accent", li).textContent = String(i + 1).padStart(2, "0");
@@ -36,11 +41,11 @@
       btn.insertBefore(v, $(".pplay", btn));
       btn.addEventListener("mouseenter", function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
       btn.addEventListener("mouseleave", function () { v.pause(); });
-    } else if (p.drive) {
+    } else if (p.poster || (p.drive && p.thumb !== false)) {
       var img = document.createElement("img");
       img.className = "pposter"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
       img.addEventListener("load", function () { btn.classList.add("has-video"); });
-      img.src = thumb(p.drive);
+      img.src = p.poster || thumb(p.drive);
       btn.insertBefore(img, $(".pplay", btn));
     }
     btn.addEventListener("click", function () {
