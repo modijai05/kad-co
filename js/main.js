@@ -32,16 +32,8 @@
      For a big video kept in Google Drive, set drive to its file id instead of video
      (the file must be shared as "Anyone with the link"); it plays in the viewer from Drive.
      ratio is the video shape: r = width / height (9:16 = 9/16, 16:9 = 16/9, 4:5 = 4/5, 1:1 = 1). */
-  var PROJECTS = [
-    { title: "Ather Energy", type: "Video editing \u00b7 Instagram ad", year: "2026", ratio: "9:16", r: 9 / 16, video: "videos/ather-energy.mp4",
-      desc: "An Instagram ad for the electric scooter maker. I built the structure and pacing: where the hook lands, how long each shot holds, and where the cut falls on the beat." },
-    { title: "RAMA Rajasthan", type: "Video editing \u00b7 Launch promo film", ratio: "16:9", r: 16 / 9, drive: "1oNGDCuYVXXFbMTFCj_fnGpKMOjPFfXQW" },
-    { title: "The LaLiT", type: "Video editing \u00b7 Founder's Day film", ratio: "16:9", r: 16 / 9, drive: "1-8lFlbzuVPem1PqGKCSL9HjaeYGNTfJi" },
-    { title: "Spice Court", type: "Video editing \u00b7 Drinks reel", ratio: "9:16", r: 9 / 16, drive: "13t1dj6wBklDhLQk8Xdg6h2I0pQiwk3BA" },
-    { title: "Spice Court", type: "Video editing \u00b7 Outdoor dining film", ratio: "9:16", r: 9 / 16, drive: "1TKTkRYbjBfsEdDyY7UpgJc2NRR6O2xbl" },
-    { title: "Chaisa", type: "Video editing \u00b7 Brand film", ratio: "16:9", r: 16 / 9, drive: "1SBKH5Yk1opbGBVutzHl-xq4asEC3Tnkc" },
-    { title: "Chaisa", type: "Video editing \u00b7 Brand film, part 2", ratio: "16:9", r: 16 / 9, drive: "1lfjnfQxiS7JAzWsUlxpdUEIBh7JxxMpK" }
-  ];
+  /* Projects live in js/projects.js. The home page shows the ones marked featured. */
+  var PROJECTS = (window.KAD_PROJECTS || []).filter(function (p) { return p.featured; });
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;

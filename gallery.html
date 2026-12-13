@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | KAD &amp; Co.</title>
+<meta name="description" content="Every film, ad and reel from KAD &amp; Co., the creative studio led by Devyanshu.">
+<meta property="og:title" content="KAD &amp; Co. | Social media, video, motion and design">
+<meta property="og:description" content="Social media management, video editing, motion graphics and graphics, from a creative studio led by Devyanshu.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D4B26A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="gallery-page">
+<div class="backdrop" aria-hidden="true"><div class="aurora"><i></i><i></i></div></div>
+
+<header class="nav scrolled" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html" aria-label="KAD &amp; Co., home">KAD &amp; Co.<i aria-hidden="true"></i></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="index.html#work">Work</a>
+      <a class="link" href="gallery.html" aria-current="page">Gallery</a>
+      <a class="link" href="index.html#services">Services</a>
+      <a class="btn btn-primary btn-sm" href="index.html#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="section gal-page" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="lead">
+        <span class="label label-accent">Gallery</span>
+        <h1 class="section-title" id="gal-title">All work</h1>
+      </div>
+      <p class="side">Ads, brand films and reels for brands across India. Click any card to watch.</p>
+    </div>
+    <div class="gal-filters" id="galFilters" role="group" aria-label="Filter by brand"></div>
+    <ul class="gal-grid" id="galGrid"></ul>
+    <div class="end-note">
+      <p>Have a brand that deserves more attention?</p>
+      <a class="btn btn-primary" href="index.html#contact">Start a project
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>KAD &amp; Co., India &middot; &copy; 2026</span>
+      <nav aria-label="Pages">
+        <a class="link" href="index.html">Home</a>
+        <a class="link" href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+  <p class="bigmark" aria-hidden="true">KAD &amp; Co.</p>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Video viewer">
+  <button class="viewer-close" id="viewerClose" type="button">Close</button>
+  <div class="frame"><video id="viewerVideo" controls playsinline></video><iframe id="viewerFrame" allow="autoplay; fullscreen" allowfullscreen hidden></iframe></div>
+</dialog>
+
+<script src="js/projects.js" defer></script>
+<script src="js/gallery.js" defer></script>
+</body>
+</html>
