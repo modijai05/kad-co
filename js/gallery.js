@@ -31,6 +31,7 @@
     $(".gmeta .label-accent", li).textContent = String(i + 1).padStart(2, "0");
     $("h2", li).textContent = p.title;
     $(".gmeta p.label", li).textContent = p.year ? p.type + " · " + p.year : p.type;
+    if (p.desc) { var d = document.createElement("p"); d.className = "gdesc"; d.textContent = p.desc; $(".gmeta", li).appendChild(d); }
 
     if (p.video) {
       var v = document.createElement("video");
