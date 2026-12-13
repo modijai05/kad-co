@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept 1: Editorial | KAD &amp; Co.</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D4B26A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0B;--ink:#F4F2EE;--mute:#9C9A94;--line:rgba(244,242,238,.12);--gold:#D4B26A;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--g:clamp(20px,4vw,56px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--mute);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.gold{color:var(--gold)}
+.wrap{padding:0 var(--g)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px var(--g);mix-blend-mode:difference;color:#fff}
+.top .brand{font:400 24px/1 var(--serif)}
+.top nav{display:flex;gap:28px;justify-self:end}
+.top nav a{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.top .issue{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+
+/* hero: magazine cover */
+.cover{min-height:100svh;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr auto auto;column-gap:24px;padding:110px var(--g) 40px;position:relative}
+.cover .meta{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.cover h1{grid-column:1/span 9;grid-row:2;align-self:center;position:relative;z-index:2;font:400 clamp(64px,13.5vw,240px)/.84 var(--serif);letter-spacing:-.045em;color:var(--ink);margin:4vh 0}
+.cover h1 .i{font-style:italic;color:var(--gold);display:inline-block;transform:translateX(12vw)}
+.cover h1 .l{display:block;overflow:hidden}
+.cover h1 .l>span{display:inline-block;transform:translateY(105%);animation:up 1.4s var(--ease) forwards}
+.cover h1 .l:nth-child(2)>span{animation-delay:.12s}.cover h1 .l:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.cover .dek{grid-column:1/span 5;grid-row:3;align-self:end;color:var(--ink);font:400 clamp(20px,1.7vw,26px)/1.35 var(--serif)}
+.cover .dek em{color:var(--gold)}
+.cover .plate{grid-column:9/span 4;grid-row:2/span 3;align-self:end;justify-self:end;width:min(100%,340px);position:relative;cursor:pointer}
+.cover .plate video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;filter:saturate(.9)}
+.cover .plate figcaption{display:flex;justify-content:space-between;margin-top:10px}
+.cover .ctas{grid-column:1/span 6;grid-row:4;align-self:end;display:flex;gap:28px;margin-top:28px}
+.ulink{position:relative;color:var(--ink);font:400 clamp(20px,1.7vw,26px)/1 var(--serif);padding-bottom:6px}
+.ulink:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .5s var(--ease)}
+.ulink:hover:after{transform:scaleX(0)}
+.ulink .ar{display:inline-block;transition:transform .4s var(--ease)}.ulink:hover .ar{transform:translateX(6px)}
+
+/* sections */
+.sec{padding:clamp(96px,12vw,180px) var(--g);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:40px}
+.sec-label{grid-column:1/span 3}
+.sec-label .n{font:400 64px/1 var(--serif);color:var(--ink);display:block;margin-bottom:10px}
+.sec-body{grid-column:4/-1}
+
+/* manifesto */
+.manifesto{font:400 clamp(34px,4.6vw,76px)/1.08 var(--serif);letter-spacing:-.02em;color:var(--ink);text-indent:12%}
+.manifesto em{color:var(--gold)}
+.sign{margin-top:36px}
+
+/* clients as a typeset list */
+.clients{display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px}
+.clients img{height:38px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);opacity:.6;transition:opacity .3s}
+.clients img:hover{opacity:1}
+
+/* work index */
+.index li{border-top:1px solid var(--line)}
+.index li:last-child{border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:60px 1fr auto;align-items:baseline;gap:24px;padding:26px 0;color:var(--ink);transition:padding .5s var(--ease),color .3s}
+.index .t{font:400 clamp(36px,5.4vw,88px)/1 var(--serif);letter-spacing:-.025em}
+.index .k{text-align:right}
+.index a:hover{padding-left:24px;color:var(--gold)}
+.index a:hover .k{color:var(--ink)}
+.peek{position:fixed;left:0;top:0;z-index:40;width:300px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .5s var(--ease);overflow:hidden;background:#141416}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.more{margin-top:40px}
+
+/* services as two-column essay */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:56px 48px}
+.svc h3{font:400 clamp(28px,2.6vw,40px)/1.05 var(--serif);color:var(--ink);margin:10px 0 14px}
+.svc p{max-width:42ch}
+
+/* contact */
+.contact{padding:clamp(120px,16vw,240px) var(--g) 48px;border-top:1px solid var(--line)}
+.contact h2{font:400 clamp(64px,14vw,240px)/.86 var(--serif);letter-spacing:-.04em;color:var(--ink)}
+.contact h2 em{color:var(--gold)}
+.contact .row{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:56px;align-items:baseline}
+.foot{display:flex;justify-content:space-between;margin-top:120px;padding-top:16px;border-top:1px solid var(--line)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+  .top{grid-template-columns:1fr auto}.top .issue{display:none}.top nav{gap:16px}
+  .cover h1,.cover .dek,.cover .ctas{grid-column:1/-1;grid-row:auto}
+  .cover .meta span:last-child{display:none}
+  .cover .plate{grid-column:1/-1;grid-row:auto;justify-self:start;width:62%;margin-top:28px}
+  .cover h1 .i{transform:translateX(6vw)}
+  .sec-label,.sec-body{grid-column:1/-1}
+  .index a{grid-template-columns:36px 1fr}.index .k{grid-column:2;text-align:left}
+  .svc{grid-template-columns:1fr}.peek{display:none}
+}
+@media(prefers-reduced-motion:reduce){.cover h1 .l>span{animation:none;transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#">KAD &amp; Co.</a>
+  <span class="issue">Portfolio &middot; Vol. 01 &middot; 2026</span>
+  <nav><a href="#work">Work</a><a href="gallery.html">Gallery</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="cover">
+  <div class="meta mono"><span>Social media &middot; Video &middot; Motion &middot; Design</span><span>Run by Devyanshu</span></div>
+  <h1><span class="l"><span>Content</span></span><span class="l"><span>that gets</span></span><span class="l"><span class="i">watched.</span></span></h1>
+  <p class="dek">A creative studio for brands that want to be <em>seen</em>: social, edit, motion and design under one voice.</p>
+  <figure class="plate" id="plate">
+    <video muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <figcaption class="mono"><span class="gold">Fig. 01</span><span id="plateCap"></span></figcaption>
+  </figure>
+  <div class="ctas"><a class="ulink" href="#work">See the work <span class="ar">&rarr;</span></a><a class="ulink" href="#contact">Start a project <span class="ar">&rarr;</span></a></div>
+</section>
+
+<section class="sec">
+  <div class="sec-label"><span class="n">i.</span><span class="mono gold">Clients</span></div>
+  <div class="sec-body"><ul class="clients rv" id="clients"></ul></div>
+</section>
+
+<section class="sec" id="work">
+  <div class="sec-label"><span class="n">ii.</span><span class="mono gold">Selected work</span></div>
+  <div class="sec-body">
+    <ol class="index" id="index"></ol>
+    <p class="more"><a class="ulink" href="gallery.html">Every project in the gallery <span class="ar">&rarr;</span></a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-label"><span class="n">iii.</span><span class="mono gold">Approach</span></div>
+  <div class="sec-body">
+    <p class="manifesto rv">Good creative work feels <em>effortless.</em> One clear idea, then every post, edit and frame pulling the same way. That is the work.</p>
+    <p class="sign mono rv">Devyanshu, KAD &amp; Co.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-label"><span class="n">iv.</span><span class="mono gold">Services</span></div>
+  <div class="sec-body svc">
+    <div class="rv"><span class="mono gold">01</span><h3>Social media management</h3><p>Content planning, publishing and reporting across Instagram, LinkedIn, YouTube and more.</p></div>
+    <div class="rv"><span class="mono gold">02</span><h3>Video editing</h3><p>Ads, Reels, brand films and cutdowns, paced to hold attention in every format.</p></div>
+    <div class="rv"><span class="mono gold">03</span><h3>Motion graphics</h3><p>Titles, explainers, logo animations and social motion that bring a brand to life.</p></div>
+    <div class="rv"><span class="mono gold">04</span><h3>Graphics</h3><p>Posts, carousels, ad creatives and brand assets, consistent across every channel.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="mono gold">v. &nbsp;Contact</span>
+  <h2 class="rv" style="margin-top:24px">Let&rsquo;s make<br>something <em>worth<br>watching.</em></h2>
+  <div class="row">
+    <a class="ulink" id="wa" href="#" target="_blank" rel="noopener">WhatsApp <span class="ar">&rarr;</span></a>
+    <a class="ulink" id="mail" href="#">hello@kadandco.in <span class="ar">&rarr;</span></a>
+    <a class="ulink" href="https://www.linkedin.com/in/devyanshu-khattar-205623221/" target="_blank" rel="noopener">LinkedIn <span class="ar">&rarr;</span></a>
+  </div>
+  <div class="foot mono"><span>KAD &amp; Co., India &copy; 2026</span><span>Design concept 1: Editorial</span></div>
+</section>
+</main>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
+<script src="js/projects.js"></script>
+<script src="js/concept.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  $("#wa").href=KC.whatsapp; $("#mail").href="mailto:"+KC.email;
+  var hero=KC.projects.filter(function(p){return p.video})[0];
+  var pl=$("#plate"), v=pl.querySelector("video"); v.poster=KC.poster(hero);v.src=hero.video; $("#plateCap").textContent=hero.title;
+  pl.addEventListener("click",function(){KC.open(hero)});
+  KC.clients.forEach(function(c){var li=document.createElement("li");li.innerHTML='<img alt="'+KC.esc(c.name)+'" src="'+c.logo+'">';$("#clients").appendChild(li)});
+  var peek=$("#peek"), pimg=peek.querySelector("img");
+  KC.showcase.forEach(function(p,i){
+    var li=document.createElement("li");
+    li.innerHTML='<a href="#"><span class="mono gold">'+String(i+1).padStart(2,"0")+'</span><span class="t">'+KC.esc(p.title)+'</span><span class="k mono">'+KC.esc(KC.short(p))+'</span></a>';
+    var a=li.firstChild; KC.bind(a,p);
+    a.addEventListener("mouseenter",function(){pimg.src=KC.poster(p,900);peek.classList.add("on")});
+    a.addEventListener("mouseleave",function(){peek.classList.remove("on")});
+    $("#index").appendChild(li);
+  });
+  var x=0,y=0,tx=0,ty=0;
+  window.addEventListener("mousemove",function(e){tx=e.clientX+180;ty=e.clientY});
+  (function loop(){x+=(tx-x)*.14;y+=(ty-y)*.14;peek.style.left=x+"px";peek.style.top=y+"px";requestAnimationFrame(loop)})();
+  KC.reveal(".rv");
+})();
+</script>
+</body>
+</html>
