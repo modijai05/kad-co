@@ -31,13 +31,18 @@
 
   /* Projects shown in the Work gallery. Replace the "soon" cards with real work:
      set video to the file path (e.g. "videos/name.mp4"), drop soon:true, and add desc.
+     For a big video kept in Google Drive, set drive to its file id instead of video
+     (the file must be shared as "Anyone with the link"); it plays in the viewer from Drive.
      ratio is the video shape: r = width / height (9:16 = 9/16, 16:9 = 16/9, 4:5 = 4/5, 1:1 = 1). */
   var PROJECTS = [
     { title: "Ather Energy", type: "Video editing \u00b7 Instagram ad", year: "2026", ratio: "9:16", r: 9 / 16, video: "videos/ather-energy.mp4",
       desc: "An Instagram ad for the electric scooter maker. I built the structure and pacing: where the hook lands, how long each shot holds, and where the cut falls on the beat." },
-    { title: "Social media", type: "Social media management", ratio: "4:5", r: 4 / 5, soon: true },
-    { title: "Motion graphics", type: "Motion graphics", ratio: "16:9", r: 16 / 9, soon: true },
-    { title: "Graphics", type: "Graphic design", ratio: "1:1", r: 1, soon: true }
+    { title: "RAMA Rajasthan", type: "Video editing \u00b7 Launch promo film", ratio: "16:9", r: 16 / 9, drive: "1oNGDCuYVXXFbMTFCj_fnGpKMOjPFfXQW" },
+    { title: "The LaLiT", type: "Video editing \u00b7 Founder's Day film", ratio: "16:9", r: 16 / 9, drive: "1-8lFlbzuVPem1PqGKCSL9HjaeYGNTfJi" },
+    { title: "Spice Court", type: "Video editing \u00b7 Drinks reel", ratio: "9:16", r: 9 / 16, drive: "13t1dj6wBklDhLQk8Xdg6h2I0pQiwk3BA" },
+    { title: "Spice Court", type: "Video editing \u00b7 Outdoor dining film", ratio: "9:16", r: 9 / 16, drive: "1TKTkRYbjBfsEdDyY7UpgJc2NRR6O2xbl" },
+    { title: "Chaisa", type: "Video editing \u00b7 Brand film", ratio: "16:9", r: 16 / 9, drive: "1SBKH5Yk1opbGBVutzHl-xq4asEC3Tnkc" },
+    { title: "Chaisa", type: "Video editing \u00b7 Brand film, part 2", ratio: "16:9", r: 16 / 9, drive: "1lfjnfQxiS7JAzWsUlxpdUEIBh7JxxMpK" }
   ];
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -112,7 +117,21 @@
     $("h3", art).textContent = p.title;
     $("p.label", art).textContent = p.year ? p.type + " \u00b7 " + p.year : p.type;
     var d = $(".pdesc", art); if (p.desc) d.textContent = p.desc; else d.remove();
-    if (p.video) {
+    if (p.drive) {
+      vid.remove();
+      var img = document.createElement("img");
+      img.className = "pposter"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      img.addEventListener("load", function () { frame.classList.add("has-video"); });
+      img.src = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(p.drive) + "&sz=w1200";
+      frame.insertBefore(img, $(".glare", frame));
+      var play = document.createElement("span"); play.className = "pplay"; play.setAttribute("aria-hidden", "true");
+      frame.appendChild(play);
+      frame.setAttribute("role", "button"); frame.setAttribute("tabindex", "0"); frame.setAttribute("data-cursor", "Play");
+      frame.setAttribute("aria-label", "Watch " + p.title + ", " + p.type.split(" \u00b7 ").pop());
+      var openD = function () { if (!suppressClick) openViewer("https://drive.google.com/file/d/" + encodeURIComponent(p.drive) + "/preview", p.title, p.r, true); };
+      frame.addEventListener("click", openD);
+      frame.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openD(); } });
+    } else if (p.video) {
       frame.setAttribute("role", "button"); frame.setAttribute("tabindex", "0"); frame.setAttribute("data-cursor", "View");
       frame.setAttribute("aria-label", "Watch " + p.title);
       var open = function () { if (!suppressClick && frame.classList.contains("has-video")) openViewer(p.video, p.title, p.r); };
@@ -451,11 +470,19 @@
   }
 
   /* ============ Viewer (native dialog) ============ */
-  var viewer = $("#viewer"), viewerVideo = $("#viewerVideo"), lastFocus = null;
-  function openViewer(src, title, ratio) {
+  var viewer = $("#viewer"), viewerVideo = $("#viewerVideo"), viewerFrame = $("#viewerFrame"), lastFocus = null;
+  function openViewer(src, title, ratio, embed) {
     if (!src || typeof viewer.showModal !== "function") return;
     viewer.style.setProperty("--vr", (ratio || 9 / 16).toFixed(4));
     lastFocus = document.activeElement;
+    if (embed) {
+      viewerVideo.hidden = true; viewerFrame.hidden = false;
+      viewerFrame.title = title || "Video";
+      viewerFrame.src = src;
+      viewer.showModal();
+      return;
+    }
+    viewerFrame.hidden = true; viewerVideo.hidden = false;
     viewerVideo.setAttribute("aria-label", title || "Video");
     viewerVideo.src = src;
     viewer.showModal();
@@ -464,6 +491,7 @@
   function closeViewer() { if (viewer.open) viewer.close(); }
   viewer.addEventListener("close", function () {
     viewerVideo.pause(); viewerVideo.removeAttribute("src"); viewerVideo.load();
+    viewerFrame.removeAttribute("src");
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   });
   viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
