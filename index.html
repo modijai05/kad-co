@@ -8,97 +8,225 @@
 <meta property="og:title" content="KAD &amp; Co. | Social media, video, motion and design">
 <meta property="og:description" content="Social media management, video editing, motion graphics and graphics, from a creative studio led by Devyanshu.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="posters/upcx.jpg">
+<meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050506">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23D4B26A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/cinema.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
-<header class="top"><a class="brand" href="#">KAD &amp; Co.</a><nav aria-label="Main"><a href="#work">Work</a><a href="gallery.html">Gallery</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav></header>
-<main>
-<section class="open" id="open" aria-labelledby="hero-title">
-  <video id="bg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-  <div class="shade"></div>
-  <div class="titles"><div>
-    <p class="credit pre">A KAD &amp; Co. Production</p>
-    <h1 id="hero-title">Content that <em>gets watched.</em></h1>
-    <p class="mono sub gold">Social media &middot; Video &middot; Motion &middot; Design</p>
-  </div></div>
-  <div class="hud mono"><span><i class="rec"></i>Now showing: <span id="nowT"></span></span><span id="tc">00:00:00:00</span></div>
-</section>
+<div class="backdrop" aria-hidden="true"><div class="aurora"><i></i><i></i></div><canvas class="gl" id="gl"></canvas></div>
+<div class="letterbox" aria-hidden="true"><i></i><i></i></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="c-ring"></span><span class="c-dot"></span></div>
 
-<section class="credits" aria-label="Clients">
-  <span class="mono gold role">In association with</span>
-  <ul class="names rv" id="clients"></ul>
-</section>
-
-<section id="work" aria-labelledby="work-title">
-  <div class="sec-head"><span class="mono gold">Selected work</span><h2 id="work-title">Now <em>playing.</em></h2></div>
-  <div class="scenes" id="scenes"></div>
-  <div class="more"><a class="btn p" href="gallery.html">View all work</a></div>
-</section>
-
-<section class="credits" aria-label="Approach">
-  <span class="mono gold role">Director&rsquo;s note</span>
-  <p class="line rv">Good creative work feels <em>effortless.</em> One clear idea, then every post, edit and frame pulling the same way.</p>
-  <p class="credit rv" style="margin-top:30px">Devyanshu, KAD &amp; Co.</p>
-</section>
-
-<section id="services" aria-label="Services">
-  <div class="dept">
-    <div class="rv"><span class="mono gold">Dept. 01</span><h3>Social media</h3><p>Content planning, publishing and reporting across Instagram, LinkedIn, YouTube and more, so your brand shows up consistently.</p></div>
-    <div class="rv"><span class="mono gold">Dept. 02</span><h3>Video editing</h3><p>Ads, Reels, brand films and cutdowns, paced to hold attention and delivered in every format your platforms need.</p></div>
-    <div class="rv"><span class="mono gold">Dept. 03</span><h3>Motion graphics</h3><p>Animated titles, explainers, logo animations and social motion that bring a brand&rsquo;s identity to life.</p></div>
-    <div class="rv"><span class="mono gold">Dept. 04</span><h3>Graphics</h3><p>Social posts, carousels, ad creatives and brand assets, designed to stay consistent across every channel.</p></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="KAD &amp; Co., home">KAD &amp; Co.<i aria-hidden="true"></i></a>
+    <span class="nav-tc label" id="navTc" aria-hidden="true">TC 00:00:00:00</span>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="#work">Work</a>
+      <a class="link" href="gallery.html">Gallery</a>
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#process">Process</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Get in touch</a>
+    </nav>
   </div>
-</section>
+</header>
 
-<section id="process" aria-labelledby="process-title">
-  <div class="sec-head"><span class="mono gold">Production schedule</span><h2 id="process-title">How a project <em>runs.</em></h2></div>
-  <ol class="schedule">
-    <li class="rv"><span class="mono gold">Day 01</span><span class="day" aria-hidden="true">01</span><h3>Brief</h3><p>You share your brand, your goals and any footage or assets, plus where the content will run.</p></li>
-    <li class="rv"><span class="mono gold">Day 02</span><span class="day" aria-hidden="true">02</span><h3>First draft</h3><p>I build a first version of the edit, design or content plan for you to react to.</p></li>
-    <li class="rv"><span class="mono gold">Day 03</span><span class="day" aria-hidden="true">03</span><h3>Revisions</h3><p>We refine it together with your notes until it is right.</p></li>
-    <li class="rv"><span class="mono gold">Day 04</span><span class="day" aria-hidden="true">04</span><h3>Delivery</h3><p>Final files in every size each platform needs, or content scheduled and live.</p></li>
-  </ol>
-</section>
+<main>
 
-<section class="end" id="contact" aria-labelledby="contact-title">
-  <div>
-    <span class="mono gold">Coming soon to your feed</span>
-    <h2 class="rv" id="contact-title">Your brand, <em>next.</em></h2>
-    <p class="rv" style="max-width:46ch;margin:-12px auto 36px">Tell me about your brand, your goals and the channels you are on. I will reply with how I would approach it.</p>
-    <div class="btns rv">
-      <a class="btn p" data-wa href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-      <a class="btn" data-mail href="#">Email</a>
-      <span class="copy"><button class="btn" type="button" data-copy>Copy email</button><span class="tip" role="status" aria-live="polite">Copied</span></span>
-      <a class="btn" href="https://www.linkedin.com/in/devyanshu-khattar-205623221/" target="_blank" rel="noopener">LinkedIn</a>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <p class="label label-accent hero-eyebrow fade-up" style="--d:0">Social media &middot; Video &middot; Motion &middot; Design</p>
+      <p class="label hide-sm fade-up" style="--d:100">Run by Devyanshu</p>
+    </div>
+
+    <div class="hero-bottom">
+      <h1 class="hero-title" id="hero-title" aria-label="Content that gets watched.">
+        <span aria-hidden="true">
+          <span class="w"><span style="--i:0">Content</span></span>
+          <span class="w"><span style="--i:1">that</span></span>
+          <em><span class="w"><span style="--i:2">gets</span></span>
+          <span class="w"><span style="--i:3">watched.</span></span></em>
+        </span>
+      </h1>
+
+      <div class="hero-row">
+        <div class="hero-copy">
+          <p class="lede fade-up" style="--d:250">KAD &amp; Co. is a creative studio led by Devyanshu. Social media management, video editing, motion graphics and graphics for brands, wherever they are.</p>
+          <p class="hero-trust label fade-up" style="--d:320"><span>Trusted by</span> Ather Energy &middot; The LaLiT &middot; XDC Network &middot; BitMEX &middot; Spice Court</p>
+        </div>
+        <div class="hero-cta fade-up" style="--d:380">
+          <a class="btn" href="gallery.html" data-cursor>View all work</a>
+          <a class="btn btn-primary magnet" href="#contact" data-cursor>Start a project
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <button class="hero-reel fade-up" id="heroReel" type="button" style="--d:500" aria-label="Watch the Ather Energy ad">
+      <video id="heroReelVideo" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <span class="corner l"><i class="rec" aria-hidden="true"></i>Now playing</span>
+      <span class="hero-reel-cap"><span class="label label-accent">Latest work</span><span class="hero-reel-title">Ather Energy &middot; Instagram ad</span></span>
+      <span class="pplay" aria-hidden="true"></span>
+    </button>
+
+    <div class="hud fade-up" style="--d:600" aria-hidden="true">
+      <span class="label scroll-cue"><i></i>Scroll</span>
+      <span class="label hud-tc" id="heroTc">00:00:00:00</span>
     </div>
   </div>
-  <p class="fin credit">Fin. &nbsp;&middot;&nbsp; KAD &amp; Co., India &copy; 2026</p>
 </section>
-</main>
-<a class="sticky-wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
 
-<script src="js/projects.js"></script>
-<script src="js/site.js"></script>
-<script>
-(function(){
-  var $=function(s){return document.querySelector(s)};
-  KC.chrome();
-  var wide=KC.projects.filter(function(p){return p.video&&p.r>1&&p.featured})[0]||KC.projects.filter(function(p){return p.video})[0];
-  var bg=$("#bg"); bg.poster=KC.poster(wide); bg.src=wide.video; $("#nowT").textContent=wide.title;
-  setTimeout(function(){$("#open").classList.add("wide")},2600);
-  KC.clients.forEach(function(c){var li=document.createElement("li");li.innerHTML='<img alt="'+KC.esc(c.name)+'" src="'+c.logo+'">';$("#clients").appendChild(li)});
-  KC.featured.forEach(function(p,i){$("#scenes").appendChild(KC.scene(p,i))});
-  var t0=performance.now(),tcEl=$("#tc"),pad=function(n){return String(Math.floor(n)).padStart(2,"0")};
-  (function tc(){var s=(performance.now()-t0)/1000;tcEl.textContent=pad(s/3600)+":"+pad(s/60%60)+":"+pad(s%60)+":"+pad(s*25%25);requestAnimationFrame(tc)})();
-  KC.reveal(".rv");
-})();
-</script>
+<!-- ============ CLIENTS ============ -->
+<section class="section clients" id="clients" aria-labelledby="clients-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="lead">
+        <span class="label label-accent">Clients</span>
+        <h2 class="section-title" id="clients-title" data-split>Brands I've worked with</h2>
+      </div>
+      <p class="side reveal">A selection of the brands behind the work.</p>
+    </div>
+  </div>
+  <div class="cmarquee" id="clientsMarquee">
+    <ul class="ctrack" id="clientsList" aria-label="Brands I've worked with"></ul>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="lead">
+        <span class="label label-accent">Selected work</span>
+        <h2 class="section-title" id="work-title" data-split>Work that holds the scroll</h2>
+      </div>
+      <p class="side reveal">Video, motion, design and social content for brands, built to keep people watching.</p>
+    </div>
+
+    <div class="gal-bar reveal">
+      <span class="label" id="gCount" aria-live="polite">01 / 04</span>
+      <div class="gal-ctrl">
+        <button class="gbtn" id="gPrev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="gbtn" id="gNext" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="gallery" id="gallery" role="region" aria-label="Projects" tabindex="0"><div class="gtrack" id="gtrack"></div></div>
+  <div class="wrap">
+    <div class="gprog" aria-hidden="true"><i id="gfill"></i></div>
+
+    <div class="end-note reveal">
+      <p>Want to see more? Every film and reel is in the gallery.</p>
+      <a class="btn btn-primary" href="gallery.html" data-cursor>View all work
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement" aria-label="Approach">
+  <div class="wrap narrow">
+    <span class="label label-accent">Approach</span>
+    <p class="statement-text" id="statement">Good creative work feels effortless. One clear idea, then every post, edit and frame pulling the same way. That is the work.</p>
+    <p class="sign label reveal">Devyanshu, KAD &amp; Co.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="lead">
+        <span class="label label-accent">What we do</span>
+        <h2 class="section-title" id="services-title" data-split>Four ways we help</h2>
+      </div>
+      <p class="side reveal">One studio for the whole feed: strategy, edit, motion and design, in one consistent voice.</p>
+    </div>
+    <ol class="svc">
+      <li class="svc-item reveal" data-spot><span class="svc-num label">01</span><h3>Social media management</h3><p>Content planning, publishing and reporting across Instagram, LinkedIn, YouTube and more, so your brand shows up consistently.</p></li>
+      <li class="svc-item reveal" data-spot><span class="svc-num label">02</span><h3>Video editing</h3><p>Ads, Reels, brand films and cutdowns, paced to hold attention and delivered in every format your platforms need.</p></li>
+      <li class="svc-item reveal" data-spot><span class="svc-num label">03</span><h3>Motion graphics</h3><p>Animated titles, explainers, logo animations and social motion that bring a brand's identity to life.</p></li>
+      <li class="svc-item reveal" data-spot><span class="svc-num label">04</span><h3>Graphics</h3><p>Social posts, carousels, ad creatives and brand assets, designed to stay consistent across every channel.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PROCESS: pinned sequence ============ -->
+<section class="process" id="process" aria-labelledby="process-title">
+  <div class="process-pin">
+    <div class="wrap process-grid">
+      <div class="process-left">
+        <span class="label label-accent">Process</span>
+        <h2 class="section-title" id="process-title" data-split>How a project runs</h2>
+        <p class="lede">Four clear steps, from first conversation to finished work.</p>
+        <div class="pprog" aria-hidden="true"><div class="pbar"><i id="pfill"></i></div><span class="label" id="pcount">01 / 04</span></div>
+      </div>
+      <ol class="pk-steps" id="pk">
+        <li class="pk-step active"><span class="num" aria-hidden="true">01</span><h3>Brief</h3><p>You share your brand, your goals and any footage or assets, plus where the content will run.</p></li>
+        <li class="pk-step"><span class="num" aria-hidden="true">02</span><h3>First draft</h3><p>I build a first version of the edit, design or content plan for you to react to.</p></li>
+        <li class="pk-step"><span class="num" aria-hidden="true">03</span><h3>Revisions</h3><p>We refine it together with your notes until it is right.</p></li>
+        <li class="pk-step"><span class="num" aria-hidden="true">04</span><h3>Delivery</h3><p>Final files in every size each platform needs, or content scheduled and live.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <span class="label label-accent reveal">Contact</span>
+    <h2 class="contact-title reveal" id="contact-title">Start a <em>project.</em></h2>
+    <p class="lede reveal" style="--d:100">Tell me about your brand, your goals and the channels you are on. I will reply with how I would approach it.</p>
+    <div class="contact-cta reveal" style="--d:200">
+      <a class="btn btn-primary magnet" id="waLink" href="#" target="_blank" rel="noopener" data-cursor>Send on WhatsApp
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" id="bookLink" href="#" target="_blank" rel="noopener" data-cursor hidden>Book a call</a>
+      <a class="btn" id="liBtn" href="#" target="_blank" rel="noopener" data-cursor hidden>Connect on LinkedIn</a>
+      <a class="btn" id="mailLink" href="#" data-cursor>Email</a>
+      <span class="copy"><button class="btn" id="copyMail" type="button" data-cursor>Copy email</button><span class="tip" role="status" aria-live="polite">Copied</span></span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>KAD &amp; Co.<span id="cityBit">, India</span> &middot; &copy; 2026</span>
+      <nav aria-label="Social">
+        <a class="link" id="igLink" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+        <a class="link" id="liLink" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+        <a class="link" id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+      <span class="credit">Motion effects inspired by <a href="https://github.com/DavidHDev/vue-bits" target="_blank" rel="noopener">vue-bits</a> by DavidHDev (MIT)</span>
+    </div>
+  </div>
+  <p class="bigmark" aria-hidden="true">KAD &amp; Co.</p>
+</footer>
+
+<a class="sticky-wa" id="waSticky" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<dialog class="viewer" id="viewer" aria-label="Video viewer">
+  <button class="viewer-close" id="viewerClose" type="button">Close</button>
+  <div class="frame"><video id="viewerVideo" controls playsinline></video><iframe id="viewerFrame" allow="autoplay; fullscreen" allowfullscreen hidden></iframe></div>
+</dialog>
+
+<script src="js/projects.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
