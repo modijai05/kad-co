@@ -7,6 +7,14 @@
 
   function thumb(id) { return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w1200"; }
 
+  /* Previews play muted on their own while on screen, and on hover */
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var autoVids = [];
+  function start(v, src) {
+    if (!v.getAttribute("src")) { v.preload = "auto"; v.src = src; }
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+
   PROJECTS.forEach(function (p, i) {
     var li = document.createElement("li");
     li.className = "gcard";
@@ -35,14 +43,14 @@
 
     if (p.video) {
       var v = document.createElement("video");
-      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
-      v.setAttribute("aria-hidden", "true");
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
       v.addEventListener("loadeddata", function () { btn.classList.add("has-video"); });
       if (p.poster) { v.poster = p.poster; btn.classList.add("has-video"); }
-      v.src = p.video + "#t=0.5";
       btn.insertBefore(v, $(".pplay", btn));
-      btn.addEventListener("mouseenter", function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
-      btn.addEventListener("mouseleave", function () { v.pause(); });
+      btn.classList.add("live");
+      autoVids.push({ v: v, src: p.video, el: btn });
+      btn.addEventListener("mouseenter", function () { start(v, p.video); });
     } else if (p.poster || (p.drive && p.thumb !== false)) {
       var img = document.createElement("img");
       img.className = "pposter"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
@@ -56,6 +64,16 @@
     });
     grid.appendChild(li);
   });
+
+  if (!reduced && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        var it = autoVids.filter(function (a) { return a.el === x.target; })[0]; if (!it) return;
+        if (x.isIntersecting) start(it.v, it.src); else it.v.pause();
+      });
+    }, { threshold: 0.35 });
+    autoVids.forEach(function (a) { io.observe(a.el); });
+  }
 
   /* Brand filter */
   var brands = ["All"];
